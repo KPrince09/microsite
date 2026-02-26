@@ -1,13 +1,1256 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>micro-site</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLAM Digital Health Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f0f0f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            flex-direction: column;
+            background: #f8f9fb;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0.8; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Professional Header */
+        .header {
+            background: #ffffff;
+            padding: 15px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #757575;
+            margin-top: 2px;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+            background: #f8f9fb;
+        }
+
+        /* Professional Cards */
+        .feature-card {
+            background: #ffffff;
+            margin: 12px 16px;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:active {
+            transform: scale(0.98);
+        }
+
+        .feature-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-right: 16px;
+        }
+
+        .feature-content h3 {
+            font-size: 16px;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-content p {
+            font-size: 13px;
+            color: #757575;
+        }
+
+        /* Professional Buttons */
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #667eea;
+            border: 1.5px solid #e0e0e0;
+        }
+
+        .btn-icon {
+            margin-right: 8px;
+        }
+
+        /* Input Fields - Practo Style */
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #ffffff;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .dashboard-card {
+            background: #ffffff;
+            padding: 24px 16px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid transparent;
+        }
+
+        .dashboard-card:active {
+            transform: scale(0.95);
+            border-color: #667eea;
+        }
+
+        .dashboard-card .icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, #f0f3ff 0%, #e8ecff 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 14px;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .dashboard-card p {
+            font-size: 11px;
+            color: #757575;
+        }
+
+        /* Video Container */
+        .video-container {
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 16px;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ar-video-overlay {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ar-badge {
+            background: #ff4444;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        /* AI Avatar Section */
+        .ai-consultation {
+            padding: 20px;
+            background: white;
+            margin: 16px;
+            border-radius: 16px;
+        }
+
+        .ai-avatar-container {
+            position: relative;
+            background: #f0f3ff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ai-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(102, 126, 234, 0); }
+        }
+
+        /* Chat Interface */
+        .chat-bubble {
+            background: #f0f3ff;
+            padding: 16px;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .chat-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+            border-top-color: #f0f3ff;
+            border-bottom: 0;
+            border-left: 0;
+            margin-left: -5px;
+            margin-bottom: -10px;
+        }
+
+        /* Voice Controls */
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .voice-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4444 100%);
+            color: white;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(255, 68, 68, 0.3);
+        }
+
+        .voice-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #667eea;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Loading Screen */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f0f3ff;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Status Pills */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin: 4px;
+        }
+
+        .status-green {
+            background: #e6f7e6;
+            color: #0d7a0d;
+        }
+
+        .status-yellow {
+            background: #fff9e6;
+            color: #cc8800;
+        }
+
+        .status-red {
+            background: #ffe6e6;
+            color: #cc0000;
+        }
+
+        /* Quick Actions Bar */
+        .quick-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 12px 16px;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .quick-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.3s;
+        }
+
+        .quick-action-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .quick-action-label {
+            font-size: 11px;
+            color: #757575;
+        }
+
+        .quick-action.active .quick-action-icon {
+            color: #667eea;
+        }
+
+        .quick-action.active .quick-action-label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Notification Banner */
+        .notification-banner {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 12px 16px;
+            margin: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(253, 203, 110, 0.3);
+        }
+
+        .notification-icon {
+            font-size: 20px;
+            margin-right: 12px;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h4 {
+            font-size: 13px;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+
+        .notification-content p {
+            font-size: 11px;
+            color: #5a5a5a;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            background: #f0f3ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        /* Health Stats Card */
+        .health-stats {
+            background: linear-gradient(135deg, #f0f3ff 0%, #e8ecff 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 16px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #757575;
+            margin-top: 4px;
+        }
+
+        /* Doctor Card */
+        .doctor-card {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            margin: 12px 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            cursor:pointer
+        }
+
+        .doctor-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin-right: 16px;
+        }
+
+        .doctor-info h3 {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .doctor-info p {
+            font-size: 13px;
+            color: #757575;
+        }
+
+        .doctor-rating {
+            display: flex;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            margin-right: 4px;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .phone-container {
+                max-width: 430px;
+                height: 90vh;
+                max-height: 900px;
+                border-radius: 40px;
+                margin: auto;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            }
+
+            .phone-screen {
+                border-radius: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-screen">
+            <!-- QR Scanner Screen -->
+            <div class="screen active" id="qr-screen">
+                <div class="header">
+                    <div class="header-top">
+                        <div>
+                            <h1>FLAM Health</h1>
+                            <p>AI-Powered Healthcare for Everyone</p>
+                        </div>
+                        <span class="language-toggle">हिं | EN</span>
+                    </div>
+                </div>
+                <div class="content">
+                    <div style="text-align: center; padding: 60px 20px;">
+                        <div onclick="showScreen('auth-screen')" style="cursor: pointer;">
+                            <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto; display: block;">
+                                <rect width="200" height="200" fill="#f0f3ff" rx="20"/>
+                                <path d="M20,20h60v60H20V20z M120,20h60v60H120V20z M20,120h60v60H20V120z" fill="#667eea"/>
+                                <path d="M35,35h30v30H35V35z M135,35h30v30H135V35z M35,135h30v30H35V135z" fill="#f0f3ff"/>
+                            </svg>
+                        </div>
+                        <h2 style="color: #1a1a1a; margin: 30px 0 10px; font-size: 22px;">Scan QR to Access Healthcare</h2>
+                        <p style="color: #757575; font-size: 14px; line-height: 1.6;">Find QR codes at government hospitals,<br>clinics, medical camps & newspapers</p>
+                        <button class="btn" onclick="showScreen('auth-screen')" style="margin: 30px auto 0; max-width: 280px;">
+                            <span class="btn-icon">📷</span>
+                            Scan QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authentication Screen -->
+            <div class="screen" id="auth-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('qr-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Secure Login</h1>
+                        <p>Access your health records</p>
+                    </div>
+                </div>
+                <div class="content" style="padding: 20px;">
+                    <div style="text-align: center; padding: 30px 0;">
+                        <div style="font-size: 72px;">🔐</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>ABHA Health ID</label>
+                        <input type="text" placeholder="Enter 14-digit ABHA number" id="abha-input">
+                    </div>
+                    
+                    <div style="text-align: center; margin: 20px 0; color: #757575; font-size: 14px;">
+                        ——— OR ———
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Mobile Number (ABHA Linked)</label>
+                        <input type="tel" placeholder="+91 98765 43210" id="phone-input">
+                    </div>
+                    
+                    <button class="btn" onclick="authenticate()">
+                        Continue Securely →
+                    </button>
+                    
+                    <p style="text-align: center; color: #757575; margin-top: 30px; font-size: 13px;">
+                        🔒 256-bit encryption | HIPAA Compliant
+                    </p>
+                </div>
+            </div>
+
+            <!-- Loading Screen -->
+            <div class="screen" id="loading-screen">
+                <div class="header">
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Connecting to HIMS</h1>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <h2 style="color: #1a1a1a; margin: 20px 0;">Fetching Health Records</h2>
+                        <p style="color: #757575; font-size: 14px;">Securely accessing your medical history...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard -->
+            <div class="screen" id="dashboard-screen">
+                <div class="header">
+                    <div class="header-top">
+                        <div>
+                            <h1>Good Morning, Sunita Ji</h1>
+                            <p>ABHA: XXXX-XXXX-2341</p>
+                        </div>
+                        <span class="language-toggle">हिं | EN</span>
+                    </div>
+                </div>
+                
+                <div class="content">
+                    <!-- Health Stats Overview -->
+                    <div class="health-stats">
+                        <div class="stat-row">
+                            <div class="stat-item">
+                                <div class="stat-value">126</div>
+                                <div class="stat-label">Blood Sugar</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">120/80</div>
+                                <div class="stat-label">BP</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">98.6°F</div>
+                                <div class="stat-label">Temperature</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification -->
+                    <div class="notification-banner">
+                        <span class="notification-icon">🔔</span>
+                        <div class="notification-content">
+                            <h4>Upcoming Appointment</h4>
+                            <p>Dr. Sharma • Jan 20, 10:30 AM • Lok Nayak Hospital</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Feature Grid -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card" onclick="showScreen('ai-support-screen')">
+                            <div class="icon">🏥</div>
+                            <h3>24/7 AI Doctor</h3>
+                            <p>Instant Consultation</p>
+                        </div>
+                        <div class="dashboard-card" onclick="showScreen('schemes-screen')">
+                            <div class="icon">📋</div>
+                            <h3>Govt Schemes</h3>
+                            <p>₹5L Coverage</p>
+                        </div>
+                        <div class="dashboard-card" onclick="showScreen('health-diary-screen')">
+                            <div class="icon">📖</div>
+                            <h3>Health Records</h3>
+                            <p>All Reports</p>
+                        </div>
+                        <div class="dashboard-card" onclick="showScreen('hospitals-screen')">
+                            <div class="icon">📍</div>
+                            <h3>Find Hospital</h3>
+                            <p>Nearby & Available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="quick-actions">
+                    <div class="quick-action active">
+                        <span class="quick-action-icon">🏠</span>
+                        <span class="quick-action-label">Home</span>
+                    </div>
+                    <div class="quick-action" onclick="showScreen('ai-support-screen')">
+                        <span class="quick-action-icon">💬</span>
+                        <span class="quick-action-label">Consult</span>
+                    </div>
+                    <div class="quick-action" onclick="showScreen('health-diary-screen')">
+                        <span class="quick-action-icon">📊</span>
+                        <span class="quick-action-label">Records</span>
+                    </div>
+                    <div class="quick-action">
+                        <span class="quick-action-icon">👤</span>
+                        <span class="quick-action-label">Profile</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 24/7 AI Support Screen -->
+            <div class="screen" id="ai-support-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('dashboard-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>24/7 AI Medical Support</h1>
+                        <p>Choose consultation type</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <!-- Doctor Card -->
+                  <a href="https://c.flamapp.com/e?o=vjw2dp" style="text-decoration: none; color: inherit;">
+  <div class="doctor-card">
+      <div class="doctor-avatar">👨‍⚕️</div>
+      <div class="doctor-info">
+          <h3>AI Dr. Assistant</h3>
+          <p>Powered by BharatGPT</p>
+          <div class="doctor-rating">
+              <span class="rating-stars">★★★★★</span>
+              <span style="font-size: 12px; color: #757575;">Available 24/7</span>
+          </div>
+      </div>
+  </div>
+</a>
+                   <!-- Consultation Options -->
+                    <div class="feature-card" onclick="connectToBharatGPT()">
+                        <div class="feature-card-header">
+                            <div class="feature-icon">🤒</div>
+                            <div class="feature-content">
+                                <h3>Describe Symptoms</h3>
+                                <p>Get instant medical guidance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="showScreen('prescription-screen')">
+                        <div class="feature-card-header">
+                            <div class="feature-icon">💊</div>
+                            <div class="feature-content">
+                                <h3>Medicine Explainer</h3>
+                                <p>Understand your prescription</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" onclick="showScreen('report-screen')">
+                        <div class="feature-card-header">
+                            <div class="feature-icon">📄</div>
+                            <div class="feature-content">
+                                <h3>Report Analysis</h3>
+                                <p>AI explains your test results</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" style="background: #ffebee;">
+                        <div class="feature-card-header">
+                            <div class="feature-icon" style="background: #ff4444;">🚨</div>
+                            <div class="feature-content">
+                                <h3>Emergency Support</h3>
+                                <p>Immediate help & nearest ER</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BharatGPT Connection Screen -->
+            <div class="screen" id="bharatgpt-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('ai-support-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Connecting to AI Doctor</h1>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <h2 style="color: #667eea; margin: 20px 0; font-size: 28px;">BharatGPT</h2>
+                        <p style="color: #757575;">Initializing AI Medical Assistant...</p>
+                        <p style="color: #999; font-size: 12px; margin-top: 20px;">Powered by BharatGPT.ai</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Avatar Screen with Video -->
+            <div class="screen" id="avatar-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('ai-support-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>AI Doctor Consultation</h1>
+                        <p>Video Consultation Active</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <!-- Video Container - Replace src with your video file -->
+                    <div class="video-container">
+                        <video id="ai-doctor-video" autoplay loop muted>
+                            <source src="your-video-file.mp4" type="video/mp4">
+                            <!-- Add your video file path here -->
+                            <div style="padding: 50px; text-align: center; color: white;">
+                                AI Doctor Video Demo
+                            </div>
+                        </video>
+                    </div>
+
+                    <div class="ai-consultation">
+                        <div class="chat-bubble">
+                            <h3 style="color: #1a1a1a; font-size: 16px;">Namaste, मैं Dr. AI हूं</h3>
+                            <p style="margin-top: 8px; color: #757575; font-size: 14px;">
+                                आपकी क्या समस्या है? Please describe your symptoms in detail.
+                            </p>
+                        </div>
+                        
+                        <div class="voice-controls">
+                            <button class="voice-btn">🎤</button>
+                        </div>
+                        
+                        <button class="btn btn-secondary">
+                            <span class="btn-icon">⌨️</span>
+                            Type Your Symptoms
+                        </button>
+                        
+                        <div style="text-align: center; margin-top: 16px;">
+                            <select style="padding: 10px 20px; border-radius: 20px; border: 1px solid #e0e0e0; background: white;">
+                                <option>🇮🇳 Hindi</option>
+                                <option>🇬🇧 English</option>
+                                <option>🇮🇳 Punjabi</option>
+                                <option>🇮🇳 Bengali</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Government Schemes Screen with AR Video -->
+            <div class="screen" id="schemes-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('dashboard-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Government Health Schemes</h1>
+                        <p>Your eligible benefits</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <!-- AR Video Section -->
+                    <div class="video-container">
+                        <video poster="delhi-health-minister-thumbnail.jpg" controls>
+                            <source src="delhi-health-minister-ar.mp4" type="video/mp4">
+                            <!-- Add Delhi Health Minister video here -->
+                            <div style="padding: 50px; text-align: center; color: white;">
+                                Delhi Health Minister Message
+                            </div>
+                        </video>
+                        <div class="ar-video-overlay">
+                            <span>Health Minister Message</span>
+                            <span class="ar-badge">AR</span>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #0d7a0d; margin: 20px 16px 12px;">✅ You're Eligible For:</h3>
+                    
+                    <div class="feature-card">
+                        <div class="feature-card-header">
+                            <div class="feature-icon" style="background: #e6f7e6;">💳</div>
+                            <div class="feature-content">
+                                <h3>Ayushman Bharat Card</h3>
+                                <p>₹5 Lakh annual coverage • 1,350 procedures</p>
+                            </div>
+                        </div>
+                        <button class="btn" style="margin-top: 12px;">Apply Now →</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-card-header">
+                            <div class="feature-icon" style="background: #fff9e6;">💊</div>
+                            <div class="feature-content">
+                                <h3>Free Diabetes Medicines</h3>
+                                <p>At 200+ Jan Aushadhi stores</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top: 12px;">Find Stores →</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-card-header">
+                            <div class="feature-icon" style="background: #ffe6e6;">👁️</div>
+                            <div class="feature-content">
+                                <h3>Free Eye Surgery</h3>
+                                <p>Cataract operation at govt hospitals</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top: 12px;">Register →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Diary Screen -->
+            <div class="screen" id="health-diary-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('dashboard-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Health Records</h1>
+                        <p>Complete medical history</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <h3 style="color: #1a1a1a; margin: 20px 16px 12px;">📋 Recent Prescriptions</h3>
+                    
+                    <div class="feature-card" onclick="showPrescriptionDetail()">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 15px; margin-bottom: 4px;">Diabetes Follow-up</h3>
+                                <p style="font-size: 13px; color: #757575;">15 Jan • Dr. Sharma • LNH</p>
+                            </div>
+                            <span style="color: #667eea; font-size: 20px;">→</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 style="font-size: 15px; margin-bottom: 4px;">BP Consultation</h3>
+                                <p style="font-size: 13px; color: #757575;">28 Dec • Dr. Gupta • DDU</p>
+                            </div>
+                            <span style="color: #667eea; font-size: 20px;">→</span>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: #1a1a1a; margin: 20px 16px 12px;">🔬 Test Reports</h3>
+                    
+                    <div class="feature-card">
+                        <h3 style="font-size: 15px; margin-bottom: 8px;">Blood Test - 10 Jan</h3>
+                        <div>
+                            <span class="status-pill status-yellow">Sugar: 126↑</span>
+                            <span class="status-pill status-green">BP: Normal</span>
+                            <span class="status-pill status-red">Hb: 10.2↓</span>
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top: 12px;" onclick="showReportAnalysis()">
+                            AI Analysis →
+                        </button>
+                    </div>
+                    
+                    <button class="btn" style="margin: 20px 16px;">
+                        📥 Download All Records
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prescription Detail Screen -->
+            <div class="screen" id="prescription-detail-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('health-diary-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Prescription Details</h1>
+                        <p>15 Jan 2024 • Dr. Sharma</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="feature-card">
+                        <h3 style="font-size: 16px; margin-bottom: 12px;">💊 Metformin 500mg</h3>
+                        <div style="background: #f0f3ff; padding: 16px; border-radius: 12px; margin: 12px 0;">
+                            <p style="text-align: center; font-size: 14px; line-height: 1.8;">
+                                <strong>🌅 Morning:</strong> 1 tablet with breakfast<br>
+                                <strong>🌃 Night:</strong> 1 tablet after dinner
+                            </p>
+                        </div>
+                        <div style="background: #fff9e6; padding: 16px; border-radius: 12px;">
+                            <strong style="color: #cc8800;">⚠️ Important:</strong>
+                            <ul style="margin-top: 8px; padding-left: 20px; color: #757575; font-size: 13px;">
+                                <li>Take with food to avoid stomach upset</li>
+                                <li>Never skip doses</li>
+                                <li>Drink plenty of water</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3 style="font-size: 16px; margin-bottom: 12px;">💊 Amlodipine 5mg</h3>
+                        <div style="background: #f0f3ff; padding: 16px; border-radius: 12px;">
+                            <p style="text-align: center; font-size: 14px;">
+                                <strong>🌅 Morning:</strong> 1 tablet before breakfast
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" style="margin: 20px 16px;">
+                        🔔 Set Medicine Reminders
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report Analysis Screen -->
+            <div class="screen" id="report-analysis-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('health-diary-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Report Analysis</h1>
+                        <p>AI-powered insights</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="health-stats" style="margin: 16px;">
+                        <h3 style="text-align: center; margin-bottom: 20px; color: #1a1a1a;">Your Health Status</h3>
+                        <div class="stat-row">
+                            <div class="stat-item">
+                                <div style="font-size: 36px;">🟡</div>
+                                <div class="stat-value">126</div>
+                                <div class="stat-label">Blood Sugar</div>
+                            </div>
+                            <div class="stat-item">
+                                <div style="font-size: 36px;">🟢</div>
+                                <div class="stat-value">120/80</div>
+                                <div class="stat-label">BP</div>
+                            </div>
+                            <div class="stat-item">
+                                <div style="font-size: 36px;">🔴</div>
+                                <div class="stat-value">10.2</div>
+                                <div class="stat-label">Hemoglobin</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-bubble" style="margin: 16px;">
+                        <h3 style="color: #1a1a1a; margin-bottom: 8px;">AI Doctor Analysis:</h3>
+                        <p style="color: #757575; font-size: 14px; line-height: 1.6;">
+                            "आपका blood sugar थोड़ा high है (126 mg/dL). Normal range 70-100 है। 
+                            रोज़ 30 मिनट walk करें और मीठा कम करें।<br><br>
+                            Your hemoglobin is low. Eat more green vegetables, dal, and consider iron supplements after consulting your doctor."
+                        </p>
+                    </div>
+                    
+                    <button class="btn" style="margin: 16px;" onclick="showScreen('avatar-screen')">
+                        💬 Consult AI Doctor
+                    </button>
+                    <button class="btn btn-secondary" style="margin: 0 16px;">
+                        📄 Download Full Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nearby Hospitals Screen -->
+            <div class="screen" id="hospitals-screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('dashboard-screen')">←</button>
+                    <div style="text-align: center; width: 100%;">
+                        <h1>Nearby Hospitals</h1>
+                        <p>📍 Shahdara, Delhi</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="feature-card">
+                        <h3 style="font-size: 16px; margin-bottom: 8px;">GTB Hospital</h3>
+                        <p style="font-size: 13px; color: #757575; line-height: 1.6;">
+                            📍 2.3 km away<br>
+                            ⏰ OPD: 9AM-2PM<br>
+                            🛏️ Beds: 42 available<br>
+                            📞 Emergency: 24/7
+                        </p>
+                        <button class="btn btn-secondary" style="margin-top: 12px;">
+                            Get Directions →
+                        </button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3 style="font-size: 16px; margin-bottom: 8px;">LBS Hospital</h3>
+                        <p style="font-size: 13px; color: #757575; line-height: 1.6;">
+                            📍 3.1 km away<br>
+                            🩺 Speciality: Cardiology<br>
+                            🛏️ ICU: 8 beds available<br>
+                            ⏰ Emergency: 24/7
+                        </p>
+                        <button class="btn btn-secondary" style="margin-top: 12px;">
+                            Get Directions →
+                        </button>
+                    </div>
+                    
+                    <h3 style="color: #1a1a1a; margin: 20px 16px 12px;">📅 Medical Camps</h3>
+                    
+                    <div class="feature-card" style="background: #e6f7e6;">
+                        <h3 style="font-size: 16px; margin-bottom: 8px;">Free Eye Check-up</h3>
+                        <p style="font-size: 13px; color: #0d7a0d; line-height: 1.6;">
+                            📅 20 Jan, 9AM-5PM<br>
+                            📍 Community Center, Block B<br>
+                            Free specs for eligible patients
+                        </p>
+                        <button class="btn" style="margin-top: 12px;">
+                            Set Reminder →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            // Check if screen exists before trying to show it
+            const targetScreen = document.getElementById(screenId);
+            if (!targetScreen) {
+                console.error('Screen not found:', screenId);
+                return;
+            }
+            
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                if (screen && screen.classList) {
+                    screen.classList.remove('active');
+                }
+            });
+            
+            // Show selected screen
+            targetScreen.classList.add('active');
+            
+            // Auto-play video when AI Avatar screen opens
+            if (screenId === 'avatar-screen') {
+                const video = document.getElementById('ai-doctor-video');
+                if (video) {
+                    video.play().catch(e => console.log('Video autoplay failed:', e));
+                }
+            }
+        }
+
+        function authenticate() {
+            const abhaInput = document.getElementById('abha-input');
+            const phoneInput = document.getElementById('phone-input');
+            
+            if ((abhaInput && abhaInput.value) || (phoneInput && phoneInput.value)) {
+                showScreen('loading-screen');
+                setTimeout(() => {
+                    showScreen('dashboard-screen');
+                }, 2000);
+            } else {
+                alert('Please enter ABHA ID or Phone Number');
+            }
+        }
+
+        function connectToBharatGPT() {
+            showScreen('bharatgpt-screen');
+            setTimeout(() => {
+                showScreen('avatar-screen');
+            }, 3000);
+        }
+        
+        function showPrescriptionDetail() {
+            showScreen('prescription-detail-screen');
+        }
+        
+        function showReportAnalysis() {
+            showScreen('report-analysis-screen');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure first screen is shown
+            const firstScreen = document.querySelector('.screen.active');
+            if (!firstScreen) {
+                const qrScreen = document.getElementById('qr-screen');
+                if (qrScreen) {
+                    qrScreen.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
 </html>
